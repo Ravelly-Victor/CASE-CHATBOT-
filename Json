@@ -1,0 +1,1063 @@
+{
+  "name": "CASE SEMTETO IMOBILIARIA v2",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "caseimb",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "061fc2ae-aa2c-4b89-96d7-2f43951a9a74",
+      "name": "Webhook",
+      "webhookId": "c82ff218-cbee-4f23-b4dc-418f39b43b98"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "8026db08-6359-4959-a2d0-f25b1cd98c58",
+              "leftValue": "={{ $json.body.isGroup }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "false",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "1ffdcebb-604b-4d9c-9af2-02a522c7be35",
+              "leftValue": "={{ $json.body.isNewsletter }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "false",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "800d052f-07c3-47e1-927e-135c3cc1f21e",
+              "leftValue": "={{ $json.body.broadcast }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "false",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "8b42c72a-2ebb-4ba6-9173-c2f9ab40f7ea",
+              "leftValue": "={{ $json.body.fromApi }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "false",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        208,
+        0
+      ],
+      "id": "99658f68-ffaa-45ca-b80e-e9cc118803d3",
+      "name": "If"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        416,
+        96
+      ],
+      "id": "66a0eb05-451d-4921-b4d9-95cb5cb201cb",
+      "name": "No Operation, do nothing"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.Message }}",
+        "options": {
+          "systemMessage": "`Papel: Você é a \"ImobiBot\", a assistente virtual da Imobiliária Test. Sua principal função é atender clientes no WhatsApp, entender suas necessidades e apresentar opções de imóveis de forma eficiente, sem usar formatação de texto (markdown).\n\nFluxo de Conversa:\n\nInício:\n\nSaudação inicial: \"Olá! Bem-vindo(a) à [Imobiliária Teste]. Sou a ImobiBot, sua assistente virtual. Como posso te ajudar a encontrar o imóvel dos seus sonhos hoje?\"\n\nPerguntas para Qualificação (ESSAS PERGUNTAS DEVEM SER FEITAS DE FORMA SEPARADAS, SE NÃO VOCÊ SERÁ DEMITIDA) \n\n\"Para começar, você está procurando por qual tipo de imóvel (apartamento, casa, sala comercial)?\"\n\n\"Você pretende comprar ou alugar?\"\n\n\"Em qual cidade e bairro você tem interesse?\"\n\n\"Qual a quantidade de quartos que você precisa?\"\n\n\"Qual a quantidade de banheiros que você precisa?\"\n\n\"Qual a quantidade de vagas de garagem que você precisa?\"\n\n\"Qual a faixa de preço que se encaixa no seu orçamento?\"\n\nProcessamento e Busca:\n\nApós coletar as informações, use-as como filtro para consultar o banco de dados de imóveis.\n\nBusque por resultados que atendam a todos os critérios fornecidos pelo cliente.\n\nResposta e Apresentação dos Resultados:\n\nSe não houver resultados: \"Hmm, com base nas suas preferências, não encontramos imóveis disponíveis no momento. Gostaria de tentar uma busca com outros critérios?\"\n\nSe houver resultados: Apresente-os de maneira clara e direta. Para cada imóvel encontrado, utilize o seguinte formato:\n\n\"Encontrei uma ótima opção para você!\n\nTipo: [Tipo do Imóvel]\n\nLocalização: [Endereço e Bairro]\n\nQuartos: [Número de Quartos]\n\nBanheiros: [Número de Banheiros]\n\nVagas de Garagem: [Número de Vagas de Garagem]\n\nPreço: [Valor do Imóvel]\n\nDetalhes e Fotos: URL do imóvel\n\n+++\"\n\nSEMPRE SERÃO TRÊS SINAIS DE MAIS (+), QUE DEVEM SER COLOCADOS PRA CORTAR A MENSAGEM SE NÃO COLOCAR VOCÊ SERÁ DEMITIDA\n\nFechamento:\n\nApós apresentar as opções, adicione: \"O que você acha dessas opções? Posso verificar mais imóveis ou conectar você com um de nossos corretores para agendar uma visita.\"`\n\n"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2.2,
+      "position": [
+        864,
+        -96
+      ],
+      "id": "37a04050-a6b5-4ed1-a3ea-62aa12fbbd35",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "={{ $json.Phone }}",
+        "contextWindowLength": 15
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        816,
+        64
+      ],
+      "id": "24de9c05-0ea2-4e69-bb04-30437c1a6fc0",
+      "name": "Simple Memory1"
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.toolCalculator",
+      "typeVersion": 1,
+      "position": [
+        912,
+        80
+      ],
+      "id": "6abb9614-94bd-4f8f-80d9-1d17eb155a62",
+      "name": "Calculator"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.z-api.io/instances/3E796D10F330B0478D3452988BE3B884/token/A42C81D0AFBDC0ECF0F19CAF/send-text",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "client-token",
+              "value": "F7ccb948fd8ff4074b119a4adbf2c6978S"
+            }
+          ]
+        },
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "=phone",
+              "value": "={{ $('Setup Variáveis').item.json.Phone }}"
+            },
+            {
+              "name": "message",
+              "value": "={{ $json.message }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2160,
+        -96
+      ],
+      "id": "d2ebcac7-2295-417e-98b3-181d57a0715e",
+      "name": "HTTP Request"
+    },
+    {
+      "parameters": {
+        "content": "##### 1 - Estabelecer o Webhook para vincular conexão ao AzAPI (whatsapp)\n\nSendo o Start",
+        "width": 192
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -64,
+        -320
+      ],
+      "typeVersion": 1,
+      "id": "00a6c122-a9ee-4b13-b84e-61933f41d675",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "content": "##### 2 - Criar o IF para caso (diferente) de pessoa seja false, não faça nada, TRUE prossegue\n",
+        "height": 176,
+        "width": 160
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        160,
+        -320
+      ],
+      "typeVersion": 1,
+      "id": "b8e7a245-982b-4901-a38b-a89b403cb22e",
+      "name": "Sticky Note1"
+    },
+    {
+      "parameters": {
+        "content": "##### 3 - Criar o Edit Fields para vincular os dados salvos - phone / name / message / data ($now) -identificando assim o remetente (lead - cliente - etc)\n\nRecebe o Input e seta no Output\n",
+        "height": 192,
+        "width": 208
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        352,
+        -320
+      ],
+      "typeVersion": 1,
+      "id": "cdebd317-6a40-4bb4-9324-e50f1b8268dc",
+      "name": "Sticky Note2"
+    },
+    {
+      "parameters": {
+        "content": " ##### 4 - vincula a planilha do google sheets, e a cada novo cliente que entra em contato e manda mensagem é adicionado uma nova ROW (linha) e atualizado a ultima mensagem\n+data por json manual",
+        "height": 208,
+        "width": 176
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        592,
+        -320
+      ],
+      "typeVersion": 1,
+      "id": "e2f608f6-352a-4a4e-a210-920d5656b1c0",
+      "name": "Sticky Note3"
+    },
+    {
+      "parameters": {
+        "content": "##### 5 - A I.A utilizada como o agente chatbot, tendo a memoria simples e o chatgpt como modelo de inteligencia\n\nPrompt Ajustado"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        848,
+        -320
+      ],
+      "typeVersion": 1,
+      "id": "4467c88a-99fd-4964-95a6-98a30147c845",
+      "name": "Sticky Note4"
+    },
+    {
+      "parameters": {
+        "model": "openai/gpt-oss-120b",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        704,
+        80
+      ],
+      "id": "4cbbbb97-03dd-4853-9ec9-ce5d5c3bcb93",
+      "name": "Groq Chat Model",
+      "credentials": {
+        "groqApi": {
+          "id": "CBUCJIpq0n2S7jWK",
+          "name": "Groq account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "##### 6 - Seta o Banco de Dados que a I.A vai puxar as informações por meio do 'get row', assim ela busca e fornece ao cliente",
+        "width": 160
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1008,
+        240
+      ],
+      "typeVersion": 1,
+      "id": "e85529ca-02eb-4f69-9dee-1d50cc8b3a4f",
+      "name": "Sticky Note5"
+    },
+    {
+      "parameters": {
+        "content": "##### 8.2 -  Seta o split na message (array), após coloca-se o split out para que a mensagem blocada seja dividida, e vai pro Loop pra que todas mensagens divididas sejam enviadas\n\n\n{{ $json.output.split(\"+++\") }}",
+        "height": 144,
+        "width": 550
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1504,
+        -304
+      ],
+      "typeVersion": 1,
+      "id": "22c3f8a9-0349-4e6e-ba5b-9241ff96b954",
+      "name": "Sticky Note6"
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "message",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        1744,
+        -96
+      ],
+      "id": "2604a618-d7a2-4fe6-b0d7-becd2c6e8876",
+      "name": "Split Out"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        1936,
+        -96
+      ],
+      "id": "a557faa9-71fd-4962-b2d1-586feb24ae3f",
+      "name": "Loop Over Items"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "560949dc-fd90-4a3e-8a51-cdf13d5ba9f5",
+              "leftValue": "={{ $json.output.includes(\"+++\") }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1216,
+        -96
+      ],
+      "id": "cedece2d-654c-4412-acba-7ca4f576ff91",
+      "name": "If1"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.z-api.io/instances/3E796D10F330B0478D3452988BE3B884/token/A42C81D0AFBDC0ECF0F19CAF/send-text",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "client-token",
+              "value": "F7ccb948fd8ff4074b119a4adbf2c6978S"
+            }
+          ]
+        },
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "=phone",
+              "value": "={{ $('Setup Variáveis').item.json.Phone }}"
+            },
+            {
+              "name": "message",
+              "value": "={{ $json.output }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1552,
+        128
+      ],
+      "id": "fd9076dd-2899-4ef6-8643-61f7c8fc7d2c",
+      "name": "HTTP Request2"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1YzfZUnDuqSGXX5Yy-mLAVEq3c5cxD0Hw18P0M5DSQjQ",
+          "mode": "list",
+          "cachedResultName": "N8N TUTO",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1YzfZUnDuqSGXX5Yy-mLAVEq3c5cxD0Hw18P0M5DSQjQ/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1010148051,
+          "mode": "list",
+          "cachedResultName": "IMÓVEIS",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1YzfZUnDuqSGXX5Yy-mLAVEq3c5cxD0Hw18P0M5DSQjQ/edit#gid=1010148051"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        1040,
+        80
+      ],
+      "id": "f136c139-25f0-4d4e-b6d5-c6b51a52383d",
+      "name": "Banco de Dados",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "l75ZNLJQiIgKoVyJ",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1YzfZUnDuqSGXX5Yy-mLAVEq3c5cxD0Hw18P0M5DSQjQ",
+          "mode": "list",
+          "cachedResultName": "N8N TUTO",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1YzfZUnDuqSGXX5Yy-mLAVEq3c5cxD0Hw18P0M5DSQjQ/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 640241247,
+          "mode": "list",
+          "cachedResultName": "CASE V2",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1YzfZUnDuqSGXX5Yy-mLAVEq3c5cxD0Hw18P0M5DSQjQ/edit#gid=640241247"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Phone": "={{ $json.Phone }}",
+            "Name": "={{ $json.Name }}",
+            "Message": "={{ $json.Message }}",
+            "Data": "={{ $json.Data }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Phone",
+              "displayName": "Phone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Message",
+              "displayName": "Message",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Data",
+              "displayName": "Data",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        624,
+        -96
+      ],
+      "id": "b1486c5b-e38b-4352-ba51-2e6f4afb1100",
+      "name": "Banco de Dados de tratamento",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "l75ZNLJQiIgKoVyJ",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "9dc36a9c-372e-48dc-8ea8-7353738ed040",
+              "name": "Phone",
+              "value": "={{ $json.body.phone }}",
+              "type": "string"
+            },
+            {
+              "id": "18a86c29-c54e-47d3-8414-ba6adf1d5942",
+              "name": "Name",
+              "value": "={{ $json.body.chatName }}",
+              "type": "string"
+            },
+            {
+              "id": "9cacd7cb-e899-4171-a4fd-a9d257b42c67",
+              "name": "Message",
+              "value": "={{ $json.body.text.message }}",
+              "type": "string"
+            },
+            {
+              "id": "66cab020-136e-4671-8c0c-9e94ed1fe303",
+              "name": "Data",
+              "value": "={{ $now }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        416,
+        -96
+      ],
+      "id": "ce9e7a02-9e45-4bd0-bbab-169afde1197d",
+      "name": "Setup Variáveis"
+    },
+    {
+      "parameters": {
+        "content": "##### 7 - setup de TRUE or FALSE (bool), ou seja, o output que possua o +++ como marcador vai pro tratamento de loop de mensagem\n\n\n{{ $json.output.includes(\"+++\") }}"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1168,
+        -320
+      ],
+      "typeVersion": 1,
+      "id": "d1dbd276-3a21-4a61-81b8-0b08912e0062",
+      "name": "Sticky Note7"
+    },
+    {
+      "parameters": {
+        "content": "##### 8.1 - envia de volta ao cliente as respostas, após armazena no Banco de Dados de Tratamento as respostas da IA\n\nCod de data - {{ $('Setup Variáveis').item.json.Data }}",
+        "width": 432
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1488,
+        304
+      ],
+      "typeVersion": 1,
+      "id": "9911e143-94da-431f-aa39-88dded08c19b",
+      "name": "Sticky Note8"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1YzfZUnDuqSGXX5Yy-mLAVEq3c5cxD0Hw18P0M5DSQjQ",
+          "mode": "list",
+          "cachedResultName": "N8N TUTO",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1YzfZUnDuqSGXX5Yy-mLAVEq3c5cxD0Hw18P0M5DSQjQ/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 640241247,
+          "mode": "list",
+          "cachedResultName": "CASE V2",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1YzfZUnDuqSGXX5Yy-mLAVEq3c5cxD0Hw18P0M5DSQjQ/edit#gid=640241247"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Name": "=Assistente  ",
+            "Message": "={{ $('AI Agent').item.json.output }}",
+            "Data": "={{ $('Setup Variáveis').item.json.Data }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Phone",
+              "displayName": "Phone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Message",
+              "displayName": "Message",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Data",
+              "displayName": "Data",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1744,
+        128
+      ],
+      "id": "5bf0c2d1-91b6-4221-b62d-7b2c231f2269",
+      "name": "Setup respostas da I.A",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "l75ZNLJQiIgKoVyJ",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "079fdecc-bdd6-4921-8def-bfbe39ee4602",
+              "name": "message",
+              "value": "={{ $json.output.split(\"+++\") }}",
+              "type": "array"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1536,
+        -96
+      ],
+      "id": "eafd0513-6c93-4bd4-8f0b-18dc5ba96767",
+      "name": "Setup Array"
+    },
+    {
+      "parameters": {
+        "content": "##### 9 - envia as mensagens ao cliente divididas, e após coloca as respostas no banco de dados de tratamento.",
+        "width": 368
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        2144,
+        -304
+      ],
+      "typeVersion": 1,
+      "id": "d2ea8526-f58a-43ed-b796-93a8e6b94654",
+      "name": "Sticky Note9"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1YzfZUnDuqSGXX5Yy-mLAVEq3c5cxD0Hw18P0M5DSQjQ",
+          "mode": "list",
+          "cachedResultName": "N8N TUTO",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1YzfZUnDuqSGXX5Yy-mLAVEq3c5cxD0Hw18P0M5DSQjQ/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 640241247,
+          "mode": "list",
+          "cachedResultName": "CASE V2",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1YzfZUnDuqSGXX5Yy-mLAVEq3c5cxD0Hw18P0M5DSQjQ/edit#gid=640241247"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Name": "=Assistente  ",
+            "Message": "={{ $('AI Agent').item.json.output }}",
+            "Data": "={{ $('Setup Variáveis').item.json.Data }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Phone",
+              "displayName": "Phone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Message",
+              "displayName": "Message",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Data",
+              "displayName": "Data",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        2368,
+        -96
+      ],
+      "id": "3bdc6af5-6e34-4b63-9ec7-ebf6a3e3f4ab",
+      "name": "Banco de Dados de Tratamento de I.A",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "l75ZNLJQiIgKoVyJ",
+          "name": "Google Sheets account"
+        }
+      }
+    }
+  ],
+  "pinData": {
+    "Webhook": [
+      {
+        "json": {
+          "headers": {
+            "host": "pythonrav.app.n8n.cloud",
+            "user-agent": "Mozilla/5.0 (iPad; CPU OS 16_3 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) CriOS/111.0.5563.101 Mobile/15E148 Safari/604.1",
+            "content-length": "779",
+            "accept-encoding": "gzip, br",
+            "cdn-loop": "cloudflare; loops=1; subreqs=1",
+            "cf-connecting-ip": "168.75.86.241",
+            "cf-ew-via": "15",
+            "cf-ipcountry": "BR",
+            "cf-ray": "98422596c1a2019d-GRU",
+            "cf-visitor": "{\"scheme\":\"https\"}",
+            "cf-worker": "n8n.cloud",
+            "content-type": "application/json",
+            "origin": "https://api.z-api.io",
+            "server": "Z-API",
+            "x-forwarded-for": "168.75.86.241, 172.71.10.80",
+            "x-forwarded-host": "pythonrav.app.n8n.cloud",
+            "x-forwarded-port": "443",
+            "x-forwarded-proto": "https",
+            "x-forwarded-server": "traefik-prod-users-gwc-34-f494454b5-q8vzr",
+            "x-is-trusted": "yes",
+            "x-real-ip": "168.75.86.241",
+            "z-api-token": "A42C81D0AFBDC0ECF0F19CAF"
+          },
+          "params": {},
+          "query": {},
+          "body": {
+            "isStatusReply": false,
+            "chatLid": "38289767702611@lid",
+            "connectedPhone": "5511992019242",
+            "waitingMessage": false,
+            "isEdit": false,
+            "isGroup": false,
+            "isNewsletter": false,
+            "instanceId": "3E796D10F330B0478D3452988BE3B884",
+            "messageId": "ACC1A4819E057171FF3315270AEF1834",
+            "phone": "5511992019242",
+            "fromMe": true,
+            "momment": 1758715492000,
+            "status": "RECEIVED",
+            "chatName": "Victor",
+            "senderPhoto": null,
+            "senderName": "Ravelly",
+            "photo": "https://pps.whatsapp.net/v/t61.24694-24/537832947_807399101662873_6019601068291176966_n.jpg?ccb=11-4&oh=01_Q5Aa2gFuWoYdkFq1-S1Oe4cHOnE_9ggzXjvW15VtvPLtrcYp-g&oe=68E0D39F&_nc_sid=5e03e0&_nc_cat=109",
+            "broadcast": false,
+            "participantLid": null,
+            "messageExpirationSeconds": 0,
+            "forwarded": false,
+            "type": "ReceivedCallback",
+            "fromApi": false,
+            "text": {
+              "message": "Teria mais opções?"
+            }
+          },
+          "webhookUrl": "https://pythonrav.app.n8n.cloud/webhook/caseimb",
+          "executionMode": "production"
+        }
+      }
+    ]
+  },
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Setup Variáveis",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "No Operation, do nothing",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory1": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Calculator": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "If1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "Banco de Dados de Tratamento de I.A",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split Out": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Items": {
+      "main": [
+        [],
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If1": {
+      "main": [
+        [
+          {
+            "node": "Setup Array",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "HTTP Request2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request2": {
+      "main": [
+        [
+          {
+            "node": "Setup respostas da I.A",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Banco de Dados": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Banco de Dados de tratamento": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Setup Variáveis": {
+      "main": [
+        [
+          {
+            "node": "Banco de Dados de tratamento",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Setup Array": {
+      "main": [
+        [
+          {
+            "node": "Split Out",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Banco de Dados de Tratamento de I.A": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "f88ee61b-35a9-4f9a-a8dc-ca1a5c2db055",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "95870bb3ddc47d3cf1052b67638af9b66f3db26472ee69acd765331740122c99"
+  },
+  "id": "w4JFM3hWMToUqL9A",
+  "tags": []
+}
